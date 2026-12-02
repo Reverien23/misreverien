@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SMI Reverian School</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef0f4; --card:#fff; --side:#4a5568; --ink:#1f2a3c; --muted:#8a93a3;
+  --navy:#2d3748; --gold:#f2c46d; --red:#e5566d; --blue:#2eb5e8; --line:#eceff4; --line2:#e3e7ee;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{font-family:"Plus Jakarta Sans",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:13px;min-height:100vh;padding:20px}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+
+/* =============== LOGIN VIEW =============== */
+#loginView{min-height:calc(100vh - 40px);display:grid;place-items:center;font-size:14px}
+.shell{display:grid;grid-template-columns:1fr 1fr;width:100%;max-width:900px;background:var(--card);border-radius:20px;overflow:hidden;box-shadow:0 12px 40px rgba(45,55,72,.12)}
+.brand{background:var(--side);color:#fff;padding:40px 36px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;min-height:520px}
+.lg-logo{font-weight:800;font-size:22px;letter-spacing:.5px}
+.lg-logo span{color:var(--gold);margin-right:6px}
+.brand h2{font-size:26px;line-height:1.25;font-weight:700;max-width:260px}
+.brand p{margin-top:10px;color:#d5dae3;font-size:13px;max-width:260px;line-height:1.5}
+.brand::after{content:"";position:absolute;right:-40px;bottom:-40px;width:150px;height:150px;border-radius:50%;border:24px solid var(--gold);border-right-color:transparent}
+.mini{display:flex;gap:10px;position:relative;z-index:1}
+.mini div{background:rgba(255,255,255,.1);border-radius:10px;padding:10px 14px;font-size:11px;color:#d5dae3}
+.mini b{display:block;color:#fff;font-size:17px}
+.form-side{padding:48px 40px;display:flex;flex-direction:column;justify-content:center}
+.form-side h1{font-size:24px;font-weight:700}
+.sub{color:var(--muted);margin:6px 0 22px;font-size:13px}
+.roles{display:flex;gap:6px;background:#f5f6f9;border-radius:10px;padding:4px;margin-bottom:20px}
+.roles label{flex:1;text-align:center;cursor:pointer}
+.roles input{position:absolute;opacity:0}
+.roles span{display:block;padding:8px 0;border-radius:8px;font-size:12px;font-weight:600;color:var(--muted)}
+.roles input:checked+span{background:#fff;color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.roles input:focus-visible+span{outline:2px solid var(--blue)}
+.field{margin-bottom:16px}
+.field label{display:block;font-size:12px;font-weight:600;margin-bottom:6px}
+.input{position:relative}
+.input input{width:100%;padding:12px 14px;border:1px solid var(--line2);border-radius:10px;font:inherit;background:#f9fafc;outline:none;transition:border-color .15s}
+.input input:focus{border-color:var(--navy);background:#fff}
+.input.err input{border-color:var(--red)}
+.toggle{position:absolute;right:10px;top:50%;transform:translateY(-50%);background:none;border:0;color:var(--muted);font:inherit;font-size:12px;font-weight:600;cursor:pointer}
+.msg{color:var(--red);font-size:11px;margin-top:5px;min-height:14px}
+.row{display:flex;justify-content:space-between;align-items:center;margin:2px 0 20px;font-size:12px}
+.row label{display:flex;gap:6px;align-items:center;color:var(--muted);cursor:pointer}
+.row a,.foot a{color:var(--navy);font-weight:600;text-decoration:none}
+.row a:hover{text-decoration:underline}
+.btn{width:100%;background:var(--navy);color:#fff;border:0;border-radius:10px;padding:13px;font:inherit;font-weight:700;cursor:pointer;transition:background .15s}
+.btn:hover{background:#1f2a3c}
+.foot{margin-top:18px;text-align:center;font-size:12px;color:var(--muted)}
+
+/* =============== DASHBOARD VIEW =============== */
+.app{display:grid;grid-template-columns:230px 1fr;gap:20px;max-width:1300px;margin:0 auto}
+.sidebar{background:var(--side);border-radius:18px;padding:24px 16px;display:flex;flex-direction:column;color:#fff;min-height:calc(100vh - 40px)}
+.logo{font-weight:800;font-size:17px;letter-spacing:.5px;padding:0 8px 20px;border-bottom:1px solid rgba(255,255,255,.15);margin-bottom:22px}
+.logo span{color:var(--gold);margin-right:6px}
+.nav{list-style:none;display:flex;flex-direction:column;gap:6px;flex:1}
+.nav a,.bottom a{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:10px;color:#e6e9ef;text-decoration:none;font-weight:500}
+.nav a:hover,.bottom a:hover{background:rgba(255,255,255,.1)}
+.nav a.active{background:#fff;color:var(--ink);font-weight:600}
+.nav i,.bottom i{font-style:normal;width:18px;text-align:center}
+.bottom{display:flex;flex-direction:column;gap:6px}
+
+.main{display:flex;flex-direction:column;gap:18px;min-width:0}
+.top{background:var(--card);border-radius:14px;padding:14px 20px;display:flex;align-items:center;gap:20px}
+.top h1{font-size:22px;font-weight:700;width:190px}
+.search{flex:1;background:#f5f6f9;border:1px solid var(--line);border-radius:8px;padding:9px 14px;color:var(--muted);font:inherit;font-size:12px;outline:none}
+.search:focus{border-color:var(--navy)}
+.avatar{width:30px;height:30px;border-radius:50%;background:#222;border:2px solid #ddd}
+.bell{position:relative;font-size:16px}
+.bell::after{content:"";position:absolute;top:-2px;right:-3px;width:7px;height:7px;background:var(--red);border-radius:50%}
+
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.stat{background:var(--card);border-radius:14px;padding:18px;display:flex;align-items:center;gap:14px}
+.ico{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;font-size:18px}
+.stat small{display:block;color:var(--muted);font-size:11px}
+.stat b{font-size:22px;font-weight:700}
+
+.grid{display:grid;grid-template-columns:1fr 1fr 290px;gap:18px}
+.card{background:var(--card);border-radius:14px;padding:18px}
+.card-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.card-head h2{font-size:14px;font-weight:700}
+.dots{color:var(--muted);letter-spacing:2px}
+
+.earnings{grid-column:1 / 3}
+.legend{display:flex;gap:14px;font-size:10px;color:var(--muted);align-items:center}
+.legend i{display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:4px}
+.year{border:1px solid var(--gold);background:#fff;border-radius:6px;padding:4px 10px;font:inherit;font-size:11px;color:var(--ink)}
+.chart{display:grid;grid-template-columns:34px 1fr;height:210px}
+.y{display:flex;flex-direction:column;justify-content:space-between;font-size:9px;color:var(--muted);padding-bottom:20px}
+.plot{position:relative;display:flex;align-items:flex-end;justify-content:space-around;padding-bottom:20px;
+  background:repeating-linear-gradient(to top,transparent 0 calc(20% - 1px),var(--line) calc(20% - 1px) 20%)}
+.month{display:flex;align-items:flex-end;gap:3px;height:100%;position:relative}
+.month b{width:6px;border-radius:3px 3px 0 0;background:var(--navy)}
+.month b+b{background:var(--gold)}
+.month span{position:absolute;bottom:-18px;left:50%;transform:translateX(-50%);font-size:9px;color:var(--muted)}
+
+.cal-wrap{grid-row:1 / 3;grid-column:3}
+.events{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+.ev{border:1px solid var(--line);border-radius:8px;padding:8px;font-size:9px;color:var(--muted)}
+.ev b{display:block;color:var(--ink);font-size:10px;margin-top:4px;font-weight:600}
+.cal-title{text-align:center;font-size:10px;font-weight:600;margin-bottom:8px;display:flex;justify-content:space-between;color:var(--muted)}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px 0;text-align:center;font-size:10px}
+.cal .h{color:var(--muted);font-size:9px;padding-bottom:4px}
+.cal span{display:block;width:22px;height:22px;line-height:22px;margin:auto;border-radius:50%}
+.cal .a{background:var(--blue);color:#fff}
+.cal .b{background:var(--navy);color:#fff}
+.cal .c{background:var(--red);color:#fff}
+
+.tabs{display:flex;gap:18px;font-size:11px;color:var(--muted);border-bottom:1px solid var(--line);margin-bottom:10px}
+.tabs span{padding-bottom:6px}
+.tabs .on{color:var(--ink);border-bottom:2px solid var(--navy)}
+table{width:100%;border-collapse:collapse;font-size:10px}
+th{color:var(--muted);font-weight:500;text-align:left;padding:4px 0}
+td{padding:9px 0;border-top:1px solid var(--line);color:var(--muted)}
+td.n{color:var(--ink);font-weight:600}
+.pic{display:inline-block;width:20px;height:20px;border-radius:50%;background:#444}
+.rank{color:var(--red);font-weight:600;border-bottom:2px solid var(--red)}
+
+.donut{width:130px;height:130px;margin:6px auto 12px}
+.donut svg{width:100%;height:100%;transform:rotate(-90deg)}
+.att{display:flex;justify-content:space-around;text-align:center;font-size:10px;color:var(--muted)}
+.att b{display:block;font-size:16px;color:var(--ink)}
+
+.promo{grid-column:3;background:var(--side);color:#fff;border-radius:14px;padding:20px;position:relative;overflow:hidden;min-height:120px}
+.promo p{font-weight:600;font-size:14px;line-height:1.35;max-width:150px}
+.promo button{margin-top:16px;background:#fff;border:0;border-radius:6px;padding:9px 18px;font:inherit;font-weight:600;font-size:11px;cursor:pointer}
+.promo::after{content:"";position:absolute;right:-24px;bottom:-24px;width:90px;height:90px;border-radius:50%;border:14px solid var(--gold);border-right-color:transparent}
+
+/* =============== RESPONSIVE =============== */
+@media (max-width:1100px){
+  .grid{grid-template-columns:1fr 1fr}
+  .cal-wrap,.promo{grid-column:auto;grid-row:auto}
+  .stats{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:760px){
+  .shell{grid-template-columns:1fr}
+  .brand{min-height:auto;gap:24px;padding:28px}
+  .form-side{padding:32px 24px}
+  .app{grid-template-columns:1fr}
+  .sidebar{min-height:auto}
+  .nav{flex-direction:row;flex-wrap:wrap}
+  .grid,.stats{grid-template-columns:1fr}
+  .earnings{grid-column:auto}
+  .top h1{width:auto}
+}
+
+/* =============== ROLE THEMES =============== */
+body[data-role="admin"]{--side:#4a5568}
+body[data-role="teacher"]{--side:#4a5568}
+body[data-role="parent"]{--side:#2f7d6d}
+.view{display:flex;flex-direction:column;gap:18px;min-width:0}
+.top h1{white-space:nowrap;width:auto;flex:none}
+.search{min-width:0}
+.avatar{display:grid;place-items:center;color:#fff;font-size:10px;font-weight:700;flex:none}
+.h2l{font-size:18px;font-weight:700}
+.chev{width:22px;height:22px;border-radius:50%;background:var(--side);color:#fff;display:grid;place-items:center;font-size:12px;flex:none}
+
+/* teacher */
+.tt-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:18px;align-items:start}
+.col{display:flex;flex-direction:column;gap:18px}
+.days{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.arrow{width:22px;height:22px;border:0;border-radius:50%;background:var(--side);color:#fff;cursor:pointer;flex:none}
+.daybar{flex:1;display:flex;justify-content:space-between}
+.day{border:0;background:none;font:inherit;font-size:10px;color:var(--muted);text-align:center;padding:6px 9px;border-radius:10px;cursor:pointer}
+.day b{display:block;font-size:15px;color:var(--ink);font-weight:600}
+.day.on{background:var(--side);color:#fff}.day.on b{color:#fff}
+.lesson{display:grid;grid-template-columns:44px 1fr auto;gap:10px;align-items:center;padding:13px 0;border-top:1px solid var(--line)}
+.code{font-weight:700;font-size:13px;border-left:3px solid var(--c);padding-left:8px;color:var(--c)}
+.lesson strong{font-size:14px;display:block}
+.lesson small,.task small{color:var(--muted);font-size:10px}
+.when{text-align:right;font-size:10px;color:var(--muted)}
+.tag{display:inline-block;margin-top:4px;padding:2px 8px;border-radius:4px;font-size:9px;background:#fde6d3;color:#b85f1c}
+.tag.hw{background:#e4defa;color:#5b3fc4}.tag.ok{background:#d8f1e3;color:#1d7a4b}
+.empty{padding:30px 0;text-align:center;color:var(--muted);border-top:1px solid var(--line)}
+.ind{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.kpi{border-radius:12px;padding:14px 16px;color:#fff;background:#c96f27}
+.kpi.red{background:#c9382f}
+.kpi small{display:block;font-size:10px}.kpi b{display:block;font-size:26px;margin:4px 0 2px}
+.kpi span{font-size:10px}
+.task{display:grid;grid-template-columns:44px 1fr 22px;gap:10px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.task strong{font-size:13px;display:block}
+.tabs button{border:0;background:none;font:inherit;font-size:11px;color:var(--muted);padding:0 0 6px;cursor:pointer}
+.tabs button.on{color:var(--side);border-bottom:2px solid var(--side);font-weight:600}
+.tabs em{font-style:normal;background:#e6e9ef;color:#4a5568;border-radius:4px;padding:0 5px;margin-left:3px;font-size:9px}
+
+/* parent */
+.pgrid{display:grid;grid-template-columns:1.2fr 1fr;gap:18px;align-items:start}
+.big table{font-size:12px}.big td,.big th{padding:10px 0}
+.child{border:1px solid var(--line2);border-radius:8px;padding:8px 12px;font:inherit;font-weight:600;background:#fff}
+.item{padding:11px 0;border-top:1px solid var(--line)}
+.item strong{display:block;font-size:12px}.item small{color:var(--muted);font-size:11px}
+@media (max-width:1100px){.tt-grid,.pgrid{grid-template-columns:1fr}}
+
+
+/* =============== PAGES (forms, tables, attendance, messages) =============== */
+.b{border:0;border-radius:9px;padding:9px 16px;font:inherit;font-weight:600;font-size:12px;background:var(--side);color:#fff;cursor:pointer}
+.b:hover{filter:brightness(1.1)}.b:disabled{opacity:.5;cursor:default}
+.b.sec{background:#eef0f4;color:var(--ink)}.b.dng{background:#fbe9ec;color:#b3283f}.b.sm{padding:5px 10px;font-size:11px}.b.solid{background:#c9382f;color:#fff}
+.linkbtn{background:none;border:0;color:var(--navy);font:inherit;font-weight:600;cursor:pointer}
+.bar{display:flex;gap:10px;align-items:center;margin-bottom:14px;flex-wrap:wrap}.grow{flex:1}
+.bar input,.bar select,.fld input,.fld select,.fld textarea,#composer input{border:1px solid var(--line2);border-radius:9px;padding:9px 12px;font:inherit;font-size:13px;background:#f9fafc;color:var(--ink);min-width:0}
+.fld{margin-bottom:12px}.fld label{display:block;font-size:12px;font-weight:600;margin-bottom:5px}.fld input,.fld select,.fld textarea{width:100%}
+.chk{display:flex;gap:8px;align-items:center;font-size:13px;margin-bottom:12px}
+.tablewrap{overflow-x:auto}
+.dt{width:100%;border-collapse:collapse;font-size:13px}.dt th{font-size:11px;padding:8px 10px;border-bottom:1px solid var(--line2)}
+.dt td{padding:11px 10px;color:var(--ink);border-top:1px solid var(--line)}.dt td.empty{border-top:0}
+.act{white-space:nowrap;text-align:right}.act .b{margin-left:6px}
+dialog{border:0;border-radius:16px;padding:24px;width:min(460px,92vw);box-shadow:0 20px 60px rgba(0,0,0,.25);color:var(--ink);font-family:inherit;font-size:13px;margin:auto}
+dialog::backdrop{background:rgba(31,42,60,.45)}
+dialog h3{font-size:16px;margin-bottom:14px}dialog p{line-height:1.5;margin-bottom:10px}
+.dlg-err{color:var(--red);font-size:12px;min-height:16px;margin-bottom:8px}.dlg-btns{display:flex;justify-content:flex-end;gap:8px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--navy);color:#fff;padding:10px 18px;border-radius:10px;font-size:13px;opacity:0;pointer-events:none;transition:.2s;z-index:50}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+.arow{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.seg{display:flex;gap:6px}.seg button{border:1px solid var(--line2);background:#fff;border-radius:8px;padding:6px 14px;font:inherit;font-size:12px;cursor:pointer;color:var(--muted)}
+.seg button.on.ok{background:#d8f1e3;border-color:#9bd6b5;color:#1d7a4b;font-weight:600}
+.seg button.on.bad{background:#fbe0e3;border-color:#eeaab4;color:#b3283f;font-weight:600}
+.wk{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}.wk h4{font-size:12px;margin-bottom:8px;color:var(--muted)}
+.cell{border-left:3px solid var(--c);background:#f9fafc;border-radius:8px;padding:8px 10px;margin-bottom:8px;font-size:12px}
+.cell b{display:block}.cell small{color:var(--muted);font-size:11px;display:block}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.cards .card{display:flex;flex-direction:column;gap:4px}.cards small{color:var(--muted);font-size:12px}
+.big-num{font-size:28px;font-weight:800}
+.chat{display:grid;grid-template-columns:290px 1fr;gap:18px;align-items:start}
+.conv{display:flex;justify-content:space-between;gap:8px;padding:10px;border-radius:10px;cursor:pointer;border:0;background:none;width:100%;text-align:left;font:inherit;color:var(--ink)}
+.conv:hover,.conv.on{background:#eef0f4}.conv small{color:var(--muted);display:block;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:170px}
+.unread{background:var(--side);color:#fff;border-radius:10px;font-size:10px;padding:1px 7px;align-self:center}
+#newTo{width:100%;margin-bottom:10px;border:1px solid var(--line2);border-radius:9px;padding:9px 12px;font:inherit;font-size:12px;background:#f9fafc}
+.thread{display:flex;flex-direction:column;gap:8px;max-height:52vh;min-height:200px;overflow-y:auto;padding:4px 2px 10px}
+.bub{max-width:75%;padding:9px 13px;border-radius:14px;background:#eef0f4;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:anywhere}
+.bub small{display:block;font-size:10px;color:var(--muted);margin-top:3px}.bub.me{align-self:flex-end;background:var(--side);color:#fff}.bub.me small{color:#e6e9ef}
+#composer{display:flex;gap:8px;margin-top:10px}#composer input{flex:1}
+.narrow{max-width:460px}.narrow h2{font-size:15px;margin-bottom:12px}
+.chip{padding:2px 9px;border-radius:10px;font-size:11px;font-weight:600}.chip.ok{background:#d8f1e3;color:#1d7a4b}.chip.bad{background:#fbe0e3;color:#b3283f}
+.note{background:#e9f7ef;color:#1d7a4b;border-radius:8px;padding:9px 12px;font-size:12px;margin-bottom:14px;line-height:1.5}
+@media(max-width:900px){.chat{grid-template-columns:1fr}.wk{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<!-- ================= LOGIN VIEW ================= -->
+<main id="loginView">
+  <div class="shell">
+    <section class="brand">
+      <div class="lg-logo"><span>👨‍👩‍👧</span>SMI REVERIAN</div>
+      <div>
+        <h2>Welcome back to SMI Reverian School</h2>
+        <p>Check attendance, courses, exams and payments in one place.</p>
+      </div>
+      <div class="mini"><div><b>12478</b>Students</div><div><b>478</b>Teachers</div></div>
+    </section>
+
+    <section class="form-side">
+      <h1 id="lgTitle">Log in</h1>
+      <p class="sub" id="lgSub">Choose your role and enter your details.</p><p class="note" id="lgNote" hidden></p>
+      <form id="loginForm" novalidate>
+        <div class="roles" role="radiogroup" aria-label="Role">
+          <label><input type="radio" name="role" value="admin" checked><span>Admin</span></label>
+          <label><input type="radio" name="role" value="teacher"><span>Teacher</span></label>
+          <label><input type="radio" name="role" value="parent"><span>Parent</span></label>
+        </div>
+        <div class="field">
+          <label for="user">Email</label>
+          <div class="input" id="userBox"><input id="user" type="text" autocomplete="username" placeholder="name@school.com"></div>
+          <div class="msg" id="userMsg"></div>
+        </div>
+        <div class="field">
+          <label for="pass">Password</label>
+          <div class="input" id="passBox">
+            <input id="pass" type="password" autocomplete="current-password" placeholder="Enter your password">
+            <button class="toggle" type="button" id="toggle">Show</button>
+          </div>
+          <div class="msg" id="passMsg"></div>
+        </div>
+        <div class="row">
+          <label><input type="checkbox"> Remember me</label>
+          <a href="#" id="forgotLink">Forgot password?</a>
+        </div>
+        <button class="btn" type="submit">Log in</button>
+      </form>
+      <form id="forgotForm" novalidate hidden>
+        <div class="field"><label for="fgEmail">Email</label><div class="input" id="fgBox"><input id="fgEmail" type="email" autocomplete="username" placeholder="name@school.com"></div><div class="msg" id="fgMsg"></div></div>
+        <button class="btn" type="submit">Send reset link</button>
+        <p class="foot"><a href="#" id="fgBack">Back to log in</a></p>
+      </form>
+      <form id="resetForm" novalidate hidden>
+        <div class="field"><label for="rsPass">New password</label><div class="input"><input id="rsPass" type="password" autocomplete="new-password"></div></div>
+        <div class="field"><label for="rsPass2">Repeat new password</label><div class="input"><input id="rsPass2" type="password" autocomplete="new-password"></div><div class="msg" id="rsMsg"></div></div>
+        <button class="btn" type="submit">Save new password</button>
+      </form>
+      <p class="foot">Need an account? <a href="mailto:admin@school.com">Contact the school office</a></p>
+    </section>
+  </div>
+</main>
+
+
+<!-- ================= DASHBOARD VIEW ================= -->
+<div class="app" id="dashView" hidden>
+  <aside class="sidebar">
+    <div class="logo"><span>👨‍👩‍👧</span>SMI REVERIAN</div>
+    <ul class="nav" id="nav"></ul>
+    <div class="bottom">
+      <a href="#" id="settingsLink"><i>⚙</i>Settings</a>
+      <a href="#" id="logout"><i>⇦</i>Logout</a>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="top">
+      <h1 id="pageTitle">Dashboard</h1>
+      <input class="search" type="search" placeholder="Search...">
+      <span class="bell">🔔</span>
+      <div class="avatar" id="avatar"></div>
+    </header>
+
+    <!-- ADMIN: full school overview, includes earnings and payments -->
+    <div class="view" id="adminMain" hidden>
+    <section class="stats">
+      <div class="stat"><div class="ico" style="background:#e8f0fe">🏛</div><div><small>Students</small><b id="aStudents">-</b></div></div>
+      <div class="stat"><div class="ico" style="background:#fdeaf1">👩‍🏫</div><div><small>Teachers</small><b id="aTeachers">-</b></div></div>
+      <div class="stat"><div class="ico" style="background:#e9f0ff">👪</div><div><small>Parents</small><b id="aParents">-</b></div></div>
+      <div class="stat"><div class="ico" style="background:#fff3dc">💰</div><div><small>Earnings</small><b id="aEarnings">-</b></div></div>
+    </section>
+
+    <section class="grid">
+      <div class="card earnings">
+        <div class="card-head">
+          <h2>Total Earnings</h2>
+          <div class="legend"><span><i style="background:var(--navy)"></i>Earnings</span><span><i style="background:var(--gold)"></i>Expense</span></div>
+          <select class="year" id="aYear" aria-label="Year"></select>
+        </div>
+        <div class="chart">
+          <div class="y" id="yAxis"></div>
+          <div class="plot" id="plot"></div>
+        </div>
+      </div>
+
+      <div class="card cal-wrap">
+        <div class="card-head"><h2>Events Calendar</h2><span class="dots">•••</span></div>
+        <div class="events" id="aEvents"></div>
+        <div class="cal-title"><span>‹</span><span id="calTitle"></span><span>›</span></div>
+        <div class="cal" id="cal"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h2>Top Performer</h2><span class="dots">•••</span></div>
+        <div class="tabs"><span class="on">Week</span><span>Month</span><span>Year</span></div>
+        <table>
+          <tr><th>Photo</th><th>Name</th><th>ID Number</th><th>Standard</th><th>Rank</th></tr>
+          <tbody id="aTop"></tbody></table>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h2>Attendance</h2><span class="dots">•••</span></div>
+        <div class="donut">
+          <svg viewBox="0 0 120 120">
+            <circle cx="60" cy="60" r="52" fill="none" stroke="#eef0f4" stroke-width="4"/>
+            <circle cx="60" cy="60" r="52" fill="none" stroke="#2d3748" stroke-width="4" stroke-linecap="round" id="ringS" stroke-dasharray="0 327"/>
+            <circle cx="60" cy="60" r="38" fill="none" stroke="#eef0f4" stroke-width="4"/>
+            <circle cx="60" cy="60" r="38" fill="none" stroke="#f2c46d" stroke-width="4" stroke-linecap="round" id="ringT" stroke-dasharray="0 239"/>
+          </svg>
+        </div>
+        <div class="att"><div>Students<b id="aAttS">-</b></div><div>Teachers<b id="aAttT" style="color:#d9a441">-</b></div></div>
+      </div>
+
+      <div class="promo">
+        <p>Join the community and find out more...</p>
+        <button type="button">Explore now</button>
+      </div>
+    </section>
+    </div>
+
+    <!-- TEACHER: timetable, key indicators, tasks (no payments or earnings) -->
+    <div class="view" id="teacherMain" hidden>
+      <div class="tt-grid">
+        <section class="card">
+          <div class="card-head"><h2 class="h2l">Timetable</h2><span class="dots" id="monthLbl"></span></div>
+          <div class="days">
+            <button class="arrow" id="prevWk" aria-label="Previous week">‹</button>
+            <div class="daybar" id="dayBar"></div>
+            <button class="arrow" id="nextWk" aria-label="Next week">›</button>
+          </div>
+          <div id="lessons"></div>
+        </section>
+        <div class="col">
+          <section class="card">
+            <div class="card-head"><h2 class="h2l">Key indicators</h2>
+              <select class="year" aria-label="Period"><option>This week</option><option>Last week</option></select></div>
+            <div class="ind">
+              <div class="kpi"><small>ABSENCES</small><b id="kAbs">-</b><span id="kAbsC"></span></div>
+              <div class="kpi red"><small>INCIDENTS</small><b id="kInc">-</b><span id="kIncC"></span></div>
+            </div>
+          </section>
+          <section class="card">
+            <div class="card-head"><h2 class="h2l">Tasks</h2>
+              <select class="year" aria-label="Period"><option>This week</option><option>Next week</option></select></div>
+            <div class="tabs" id="taskTabs">
+              <button class="on" data-t="a">Assignments<em id="nA">0</em></button>
+              <button data-t="h">Homeworks<em id="nH">0</em></button>
+            </div>
+            <div id="tasks"></div>
+          </section>
+        </div>
+      </div>
+    </div>
+
+    <!-- PARENT: own children's progress (no payments or earnings) -->
+    <div class="view" id="parentMain" hidden>
+      <div class="card-head"><h2 class="h2l">My children</h2>
+        <select class="child" id="child" aria-label="Choose child"></select></div>
+      <section class="stats" id="pStats"></section>
+      <div class="pgrid">
+        <section class="card big"><div class="card-head"><h2>Recent results</h2></div>
+          <table><tr><th>Subject</th><th>Score</th><th>Grade</th></tr><tbody id="pRes"></tbody></table></section>
+        <div class="col">
+          <section class="card"><div class="card-head"><h2>Homework due</h2></div><div id="pHw"></div></section>
+          <section class="card"><div class="card-head"><h2>School notices</h2></div>
+            <div id="pNotices"></div>
+          </section>
+        </div>
+      </div>
+    </div>
+    <div class="view" id="pageView" hidden></div>
+  </main>
+</div>
+
+<dialog id="dlg"><form id="dlgForm"><h3 id="dlgTitle"></h3><div id="dlgBody"></div><div class="dlg-err" id="dlgErr" role="alert"></div>
+  <div class="dlg-btns"><button type="button" class="b sec" id="dlgCancel">Cancel</button><button type="submit" class="b" id="dlgOk">Save</button></div></form></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const loginView = $("loginView"), dashView = $("dashView");
+let ME = null, pageTimer = null;
+let navSeq = 0;                                   // bumps on every page change so late responses can be ignored
+const fresh = () => ++navSeq, stale = n => n !== navSeq;
+
+/* ---- Talk to the backend ---- */
+async function api(url, method = "GET", body){
+  const r = await fetch(url, {method, credentials:"same-origin", headers:{"Content-Type":"application/json"}, body: body ? JSON.stringify(body) : undefined});
+  const data = await r.json().catch(() => ({}));
+  if (!r.ok) throw Object.assign(new Error(data.error || "Request failed."), {status:r.status});
+  return data;
+}
+function toast(msg){ const t = $("toast"); t.textContent = msg; t.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("on"), 2800); }
+function onApiError(e){ if (e.status === 401){ ME = null; showLogin(); } else toast(e.message); }
+const safe = fn => async (...a) => { try { await fn(...a); } catch (e) { onApiError(e); } };
+
+/* ---- Dates and small formatters ---- */
+const iso = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+const parse = s => { const [y,m,d] = s.split("-").map(Number); return new Date(y, m-1, d); };
+const when = s => { const n = new Date(); n.setDate(n.getDate()+1);
+  return s === iso(new Date()) ? "Today" : s === iso(n) ? "Tomorrow" : parse(s).toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"}); };
+const fmtDate = s => parse(s).toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short",year:"numeric"});
+const money = n => "$" + Number(n).toLocaleString(undefined,{maximumFractionDigits:2});
+const ord = n => n + (n%100 >= 11 && n%100 <= 13 ? "th" : ["th","st","nd","rd"][n%10] || "th");
+const DAYS = ["Monday","Tuesday","Wednesday","Thursday","Friday"];
+const COL = {"9G":"#6c4fd1","10G":"#4a5568","11G":"#3b5bb5","12G":"#2fa36b",SM:"#c96f27",PT:"#c9382f"};
+const colour = c => COL[c] || "#4a5568";
+
+/* ---- Menus: what each role can open (payments/earnings are admin only; the server enforces this too) ---- */
+const ROLES = {
+  admin:{title:"Dashboard", nav:[["▦","Dashboard"],["🎓","Students"],["👩‍🏫","Teachers"],["👪","Parents"],["👤","Attendance"],["📖","Courses"],["📝","Exam"],["💳","Payment"],["📢","Notices"],["✉","Messages"]]},
+  teacher:{title:"SMI Reverian School", nav:[["▦","Dashboard"],["📅","Timetable"],["🏫","My classes"],["🎓","My students"],["👤","Attendance"],["⚠","Incidents"],["📖","Homework"],["📝","Assignments"],["✅","Term marking"],["✉","Messages"]]},
+  parent:{title:"Dashboard", nav:[["▦","Dashboard"],["👪","My children"],["👤","Attendance"],["📝","Results"],["📖","Homework"],["📅","Timetable"],["✉","Messages"]]}
+};
+const HOME = () => ({admin:loadAdmin, teacher:loadTeacher, parent:loadParent})[ME.role]();
+
+function showDashboard(){
+  document.body.dataset.role = ME.role;
+  $("nav").innerHTML = ROLES[ME.role].nav.map((n,i) => `<li><a class="${i?"":"active"}" href="#" data-p="${n[1]}"><i>${n[0]}</i>${n[1]}</a></li>`).join("");
+  $("avatar").textContent = ME.name.split(" ").map(w => w[0]).join("").slice(0,2).toUpperCase();
+  loginView.hidden = true; dashView.hidden = false;
+  go("Dashboard");
+}
+function showLogin(){ clearInterval(pageTimer); dashView.hidden = true; loginView.hidden = false; delete document.body.dataset.role; $("loginForm").reset(); loginMode("login"); }
+
+function go(name){
+  clearInterval(pageTimer); fresh();
+  document.querySelectorAll("#nav a").forEach(a => a.classList.toggle("active", a.dataset.p === name));
+  Object.keys(ROLES).forEach(r => $(r+"Main").hidden = true);
+  window.scrollTo(0,0);
+  document.querySelector(".top .search").hidden = name !== "Dashboard";   // inner pages have their own search
+  if (name === "Dashboard"){
+    $("pageView").hidden = true; $(ME.role+"Main").hidden = false; $("pageTitle").textContent = ROLES[ME.role].title;
+    HOME().catch(onApiError); return;
+  }
+  $("pageView").hidden = false; $("pageTitle").textContent = name;
+  const f = (PAGES[ME.role] || {})[name] || PAGES.all[name];
+  $("pageView").innerHTML = `<div class="card"><div class="empty">Loading...</div></div>`;
+  Promise.resolve(f()).catch(onApiError);
+}
+$("nav").addEventListener("click", e => { const a = e.target.closest("a"); if (a){ e.preventDefault(); go(a.dataset.p); } });
+$("settingsLink").addEventListener("click", e => { e.preventDefault(); go("Settings"); });
+
+/* ---- Login, forgot password, reset password ---- */
+function loginMode(m, note){
+  $("loginForm").hidden = m !== "login"; $("forgotForm").hidden = m !== "forgot"; $("resetForm").hidden = m !== "reset";
+  $("lgTitle").textContent = {login:"Log in", forgot:"Forgot your password?", reset:"Choose a new password"}[m];
+  $("lgSub").textContent = {login:"Choose your role and enter your details.", forgot:"Enter your email to get a reset link.", reset:"Use at least 8 characters."}[m];
+  $("lgNote").textContent = note || ""; $("lgNote").hidden = !note;
+}
+$("toggle").addEventListener("click", e => {
+  const show = $("pass").type === "password";
+  $("pass").type = show ? "text" : "password"; e.target.textContent = show ? "Hide" : "Show";
+});
+function check(input, box, msg, text){
+  const bad = !input.value.trim();
+  $(box).classList.toggle("err", bad); $(msg).textContent = bad ? text : "";
+  return !bad;
+}
+$("loginForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const a = check($("user"), "userBox", "userMsg", "Enter your email."), b = check($("pass"), "passBox", "passMsg", "Enter your password.");
+  if (!(a && b)) return;
+  try {
+    ME = await api("/api/login", "POST", {email:$("user").value.trim(), password:$("pass").value, role:document.querySelector('input[name="role"]:checked').value});
+    showDashboard();
+  } catch (err) { $("passBox").classList.add("err"); $("passMsg").textContent = err.message; }
+});
+$("forgotLink").addEventListener("click", e => { e.preventDefault(); loginMode("forgot"); });
+$("fgBack").addEventListener("click", e => { e.preventDefault(); loginMode("login"); });
+$("forgotForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  if (!check($("fgEmail"), "fgBox", "fgMsg", "Enter your email.")) return;
+  try {
+    await api("/api/forgot", "POST", {email:$("fgEmail").value.trim()});
+    loginMode("login", "If that email is registered, a reset link has been prepared. No email service is connected yet, so please ask the school office to send you the link.");
+  } catch (err) { $("fgMsg").textContent = err.message; }
+});
+const resetToken = new URLSearchParams(location.search).get("reset");
+$("resetForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  if ($("rsPass").value !== $("rsPass2").value){ $("rsMsg").textContent = "The two passwords do not match."; return; }
+  try {
+    await api("/api/reset", "POST", {token:resetToken, password:$("rsPass").value});
+    history.replaceState(null, "", location.pathname);
+    $("resetForm").reset(); loginMode("login", "Your password was changed. You can log in now.");
+  } catch (err) { $("rsMsg").textContent = err.message; }
+});
+$("logout").addEventListener("click", async e => {
+  e.preventDefault();
+  try { await api("/api/logout", "POST", {}); } catch {}
+  ME = null; showLogin();
+});
+
+/* ---- Dialog + generic forms ---- */
+let dlgSave = null;
+function openDlg(title, body, onSave, okText = "Save", danger = false){
+  $("dlgTitle").textContent = title; $("dlgBody").innerHTML = body; $("dlgErr").textContent = "";
+  $("dlgOk").textContent = okText; $("dlgOk").hidden = !onSave; $("dlgOk").className = "b" + (danger ? " solid" : "");
+  $("dlgCancel").textContent = onSave ? "Cancel" : "Close"; dlgSave = onSave; $("dlg").showModal();
+}
+$("dlgCancel").addEventListener("click", () => $("dlg").close());
+$("dlgForm").addEventListener("submit", async e => {
+  e.preventDefault(); if (!dlgSave) return;
+  $("dlgOk").disabled = true;
+  try { await dlgSave(new FormData($("dlgForm"))); $("dlg").close(); }
+  catch (err) { if (err.status === 401){ $("dlg").close(); onApiError(err); } else $("dlgErr").textContent = err.message; }
+  finally { $("dlgOk").disabled = false; }
+});
+function inp(f, v){
+  const id = "f_" + f.n, val = v ?? "", lab = `<label for="${id}">${esc(f.l)}${f.req ? " *" : ""}</label>`;
+  if (f.t === "checkbox") return `<label class="chk"><input type="checkbox" id="${id}" name="${f.n}" ${v ? "checked" : ""}> ${esc(f.l)}</label>`;
+  let ctl;
+  if (f.t === "select") ctl = `<select id="${id}" name="${f.n}" ${f.req ? "required" : ""}>${f.none !== undefined ? `<option value="">${esc(f.none)}</option>` : ""}${(f.opts || []).map(([o,t]) => `<option value="${esc(o)}"${String(o) === String(val) ? " selected" : ""}>${esc(t)}</option>`).join("")}</select>`;
+  else if (f.t === "textarea") ctl = `<textarea id="${id}" name="${f.n}" rows="3">${esc(val)}</textarea>`;
+  else ctl = `<input id="${id}" name="${f.n}" type="${f.t || "text"}" value="${esc(val)}" ${f.req ? "required" : ""} ${f.min !== undefined ? `min="${f.min}"` : ""} ${f.max !== undefined ? `max="${f.max}"` : ""} ${f.step ? `step="${f.step}"` : ""} ${f.t === "password" ? 'autocomplete="new-password"' : ""}>`;
+  return `<div class="fld">${lab}${ctl}</div>`;
+}
+function collect(fd, fields){
+  const o = {};
+  fields.forEach(f => { if (f.t === "checkbox") o[f.n] = fd.has(f.n) ? 1 : 0; else { const v = fd.get(f.n); o[f.n] = v === "" || v === null ? null : v; } });
+  return o;
+}
+
+/* ---- Generic list page: search, add, edit, delete ---- */
+async function crudPage(c, keep = ""){
+  const mine = fresh();
+  c.fields = c.fields || [];
+  const withSrc = c.fields.filter(f => f.src);
+  const [data, ...lists] = await Promise.all([api(c.url), ...withSrc.map(f => api(f.src))]);
+  if (stale(mine)) return;
+  withSrc.forEach((f,i) => { f.opts = lists[i].rows.map(f.map); });
+  const rows = data.rows, base = c.base || c.url.split("?")[0];
+  $("pageView").innerHTML = `<div class="card">
+    <div class="bar"><input type="search" id="pgSearch" placeholder="Search..." aria-label="Search"><span class="grow"></span>
+      ${c.ro ? "" : `<button class="b" id="pgAdd">+ Add ${esc(c.noun)}</button>`}</div>
+    <div class="tablewrap"><table class="dt"><thead><tr>${c.cols.map(x => `<th>${esc(x[1])}</th>`).join("")}${c.ro ? "" : "<th></th>"}</tr></thead><tbody id="pgBody"></tbody></table></div></div>`;
+  const cell = (r, [k,,fm]) => esc(fm ? fm(r) : r[k] ?? "");
+  const draw = () => {
+    const q = $("pgSearch").value.toLowerCase();
+    $("pgBody").innerHTML = rows.filter(r => !q || c.cols.some(x => cell(r,x).toLowerCase().includes(q))).map(r => `<tr>${c.cols.map(x => `<td>${cell(r,x)}</td>`).join("")}${c.ro ? "" :
+      `<td class="act">${(c.extra || []).map((x,j) => `<button class="b sm sec" data-x="${j}" data-id="${r.id}">${esc(x.l)}</button>`).join("")}<button class="b sm sec" data-e="${r.id}">Edit</button><button class="b sm dng" data-d="${r.id}">Delete</button></td>`}</tr>`).join("")
+      || `<tr><td class="empty" colspan="9">Nothing to show.</td></tr>`;
+  };
+  const reload = () => crudPage(c, $("pgSearch").value).catch(onApiError);
+  $("pgSearch").value = keep;
+  $("pgSearch").addEventListener("input", draw); draw();
+  if (c.ro) return;
+  $("pgAdd").addEventListener("click", () => openDlg("Add " + c.noun, c.fields.map(f => inp(f, f.def)).join(""),
+    async fd => { await api(base, "POST", {...collect(fd, c.fields), ...(c.fixed || {})}); toast(c.noun + " added"); reload(); }));
+  $("pgBody").addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    const r = rows.find(x => String(x.id) === (b.dataset.id || b.dataset.e || b.dataset.d));
+    if (b.dataset.x !== undefined) return safe(c.extra[+b.dataset.x].fn)(r);
+    if (b.dataset.e) return openDlg("Edit " + c.noun, c.fields.filter(f => !f.newOnly).map(f => inp(f, r[f.n])).join(""),
+      async fd => { await api(`${base}/${r.id}`, "PATCH", collect(fd, c.fields.filter(f => !f.newOnly))); toast("Saved"); reload(); });
+    openDlg("Delete " + c.noun, `<p>Delete <b>${esc(c.label ? c.label(r) : r.name || r.title || "#" + r.id)}</b>? This cannot be undone.</p>`,
+      async () => { await api(`${base}/${r.id}`, "DELETE", {}); toast("Deleted"); reload(); }, "Delete", true);
+  });
+}
+
+/* ---- Pages: admin ---- */
+const userExtras = [
+  {l:"Reset link", fn: async r => { const d = await api(`/api/admin/users/${r.id}/reset-link`, "POST", {});
+    openDlg("Password reset link", `<p>Give this link to ${esc(r.name)}. It works once and expires in ${d.minutes} minutes.</p><div class="fld"><input readonly value="${esc(d.link)}" onclick="this.select()" aria-label="Reset link"></div>`, null); }},
+  {l:"Set password", fn: r => openDlg("New password for " + r.name, inp({n:"password", l:"New password (min 8 characters)", t:"password", req:1}),
+    async fd => { await api(`/api/admin/users/${r.id}/password`, "POST", {password:fd.get("password")}); toast("Password changed"); })},
+];
+const usersPage = (role, noun) => crudPage({noun, url:"/api/admin/users?role=" + role, base:"/api/admin/users", fixed:{role}, extra:userExtras,
+  cols:[["name","Name"],["email","Email"]],
+  fields:[{n:"name",l:"Full name",req:1},{n:"email",l:"Email",t:"email",req:1},{n:"password",l:"Password (min 8 characters)",t:"password",req:1,newOnly:1}]});
+const studentOpt = {src:"/api/admin/students", map:s => [s.id, `${s.name} (${s.class})`]};
+
+/* ---- Attendance (admin: any class; teacher: own classes) ---- */
+async function attendancePage(){
+  const mine = navSeq, {rows:classes} = await api("/api/staff/classes"), root = $("pageView");
+  if (stale(mine)) return;
+  if (!classes.length){ root.innerHTML = `<div class="card"><div class="empty">No classes yet.</div></div>`; return; }
+  root.innerHTML = `<div class="card"><div class="bar"><select id="atC" aria-label="Class">${classes.map(c => `<option>${esc(c)}</option>`).join("")}</select>
+    <input type="date" id="atD" value="${iso(new Date())}" aria-label="Date"><button class="b sec sm" id="atAll">Mark all present</button><span class="grow"></span><button class="b" id="atSave">Save attendance</button></div><div id="atList"></div></div>`;
+  let sheet = [];
+  const draw = () => { if (!$("atList")) return; $("atList").innerHTML = sheet.map((r,i) => `<div class="arow"><span>${esc(r.name)}</span><div class="seg">
+      <button type="button" class="${r.present === true ? "on ok" : ""}" data-i="${i}" data-v="1">Present</button>
+      <button type="button" class="${r.present === false ? "on bad" : ""}" data-i="${i}" data-v="0">Absent</button></div></div>`).join("") || `<div class="empty">No students in this class.</div>`; };
+  const load = safe(async () => { if (!$("atD") || !$("atD").value) return;
+    sheet = (await api(`/api/staff/attendance?class=${encodeURIComponent($("atC").value)}&day=${$("atD").value}`)).rows.map(r => ({...r, present:r.present === null ? null : !!r.present})); draw(); });
+  $("atC").addEventListener("change", load); $("atD").addEventListener("change", load);
+  $("atAll").addEventListener("click", () => { sheet.forEach(r => r.present = true); draw(); });
+  $("atList").addEventListener("click", e => { const b = e.target.closest("button"); if (b){ sheet[+b.dataset.i].present = b.dataset.v === "1"; draw(); } });
+  $("atSave").addEventListener("click", safe(async () => {
+    const marks = sheet.filter(r => r.present !== null).map(r => ({student_id:r.id, present:r.present}));
+    if (!marks.length){ toast("Mark at least one student first."); return; }
+    await api("/api/staff/attendance", "POST", {class:$("atC").value, day:$("atD").value, marks}); toast("Attendance saved");
+  }));
+  await load();
+}
+
+/* ---- Timetable grid (teacher: own lessons; parent: the child's class) ---- */
+const weekGrid = (lessons, sub) => `<div class="wk">${DAYS.map((d,i) => `<div><h4>${d}</h4>${lessons.filter(l => l.weekday === i).map(l =>
+  `<div class="cell" style="--c:${colour(l.code)}"><b>${esc(l.subject)}</b><small>${esc(l.time)}</small><small>${sub(l)}</small></div>`).join("") || `<small class="empty">-</small>`}</div>`).join("")}</div>`;
+
+/* ---- Pages: teacher ---- */
+const taskPage = (kind, noun) => crudPage({noun, url:"/api/teacher/tasks?kind=" + kind, base:"/api/teacher/tasks", fixed:{kind},
+  cols:[["due","Due",r => fmtDate(r.due)],["code","Class"],["subject","Subject"],["title","Title"],["done","Status",r => r.done ? "Done" : "Open"]],
+  fields:[{n:"code",l:"Class",t:"select",req:1,src:"/api/teacher/classes",map:c => [c.code, c.code]},{n:"subject",l:"Subject"},{n:"title",l:"Title",req:1},{n:"due",l:"Due date",t:"date",req:1,def:iso(new Date())},{n:"done",l:"Completed",t:"checkbox"}]});
+
+/* ---- Messages ---- */
+async function messagesPage(){
+  $("pageView").innerHTML = `<div class="chat"><aside class="card"><div class="card-head"><h2>Conversations</h2></div>
+    <select id="newTo" aria-label="Start a new conversation"><option value="">New message to...</option></select><div id="convs"></div></aside>
+    <section class="card"><div class="card-head"><h2 id="thTitle">Messages</h2></div><div class="thread" id="thread"><div class="empty">Choose a conversation or start a new one.</div></div>
+    <form id="composer" hidden><input id="msgBody" maxlength="1000" placeholder="Write a message..." autocomplete="off" aria-label="Message"><button class="b">Send</button></form></section></div>`;
+  let cur = null;
+  const convs = async () => {
+    const [c, ct] = await Promise.all([api("/api/messages"), api("/api/contacts")]);
+    if (!$("convs")) return;
+    $("convs").innerHTML = c.rows.map(r => `<button class="conv${r.id === cur ? " on" : ""}" data-id="${r.id}"><span><b>${esc(r.name)}</b><small>${esc(r.last)}</small></span>${r.unread ? `<span class="unread">${r.unread}</span>` : ""}</button>`).join("") || `<div class="empty">No conversations yet.</div>`;
+    $("newTo").innerHTML = `<option value="">New message to...</option>` + ct.rows.map(u => `<option value="${u.id}">${esc(u.name)} (${esc(u.role)})</option>`).join("");
+  };
+  const open = async id => {
+    const d = await api("/api/messages/" + id); if (!$("thread")) return; cur = d.user.id;
+    $("thTitle").textContent = `${d.user.name} (${d.user.role})`; $("composer").hidden = false;
+    const box = $("thread"), atEnd = box.scrollHeight - box.scrollTop - box.clientHeight < 40;
+    box.innerHTML = d.rows.map(m => `<div class="bub${m.from_id === ME.id ? " me" : ""}">${esc(m.body)}<small>${new Date(m.created).toLocaleString("en-GB",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})}</small></div>`).join("") || `<div class="empty">No messages yet. Say hello.</div>`;
+    if (atEnd) box.scrollTop = box.scrollHeight;
+    await convs();
+  };
+  $("convs").addEventListener("click", safe(async e => { const b = e.target.closest(".conv"); if (b) await open(b.dataset.id); }));
+  $("newTo").addEventListener("change", safe(async () => { if ($("newTo").value) await open($("newTo").value); }));
+  $("composer").addEventListener("submit", safe(async e => {
+    e.preventDefault(); const body = $("msgBody").value.trim(); if (!body || !cur) return;
+    $("msgBody").value = ""; await api("/api/messages", "POST", {to:cur, body}); await open(cur); $("thread").scrollTop = $("thread").scrollHeight;
+  }));
+  await convs();
+  pageTimer = setInterval(() => { if (cur) open(cur).catch(() => {}); else convs().catch(() => {}); }, 15000);
+}
+
+/* ---- Pages: parent (one child at a time) ---- */
+async function childPage(draw){
+  const mine = navSeq, d = await api("/api/parent/children");
+  if (stale(mine)) return;
+  KIDS = d.children;
+  if (!KIDS.length){ $("pageView").innerHTML = `<div class="card"><div class="empty">No children are linked to your account yet. Ask the school office.</div></div>`; return; }
+  $("pageView").innerHTML = `<div class="card"><div class="bar"><select class="child" id="cp" aria-label="Choose child">${KIDS.map((k,i) => `<option value="${i}">${esc(k.name)}, ${esc(k.class)}</option>`).join("")}</select></div><div id="cpBody"></div></div>`;
+  const show = safe(async () => { if (!$("cp")) return; const html = await draw(KIDS[$("cp").value]); if ($("cpBody")) $("cpBody").innerHTML = html; });
+  $("cp").addEventListener("change", show); await show();
+}
+const att = d => `<p class="big-num">${d.percent === null ? "-" : d.percent + "%"}</p><p>attendance over the last ${d.rows.length} school days</p><br>` +
+  d.rows.map(r => `<div class="arow"><span>${fmtDate(r.day)}</span><span class="chip ${r.present ? "ok" : "bad"}">${r.present ? "Present" : "Absent"}</span></div>`).join("");
+
+/* ---- Settings: change own password ---- */
+function settingsPage(){
+  $("pageView").innerHTML = `<div class="card narrow"><h2>My account</h2><p><b>${esc(ME.name)}</b><br>${esc(ME.email)}<br><small>${esc(ME.role)}</small></p></div>
+    <div class="card narrow"><h2>Change password</h2><form id="pwForm">
+      ${inp({n:"cur",l:"Current password",t:"password",req:1})}${inp({n:"pw",l:"New password (min 8 characters)",t:"password",req:1})}${inp({n:"pw2",l:"Repeat new password",t:"password",req:1})}
+      <div class="dlg-err" id="pwErr"></div><button class="b">Change password</button></form></div>`;
+  $("pwForm").addEventListener("submit", async e => {
+    e.preventDefault(); const f = new FormData($("pwForm")); $("pwErr").textContent = "";
+    if (f.get("pw") !== f.get("pw2")){ $("pwErr").textContent = "The two new passwords do not match."; return; }
+    try { await api("/api/me/password", "POST", {current:f.get("cur"), password:f.get("pw")}); $("pwForm").reset(); toast("Password changed"); }
+    catch (err) { if (err.status === 401) onApiError(err); else $("pwErr").textContent = err.message; }
+  });
+}
+
+/* ---- Page registry: menu name -> page ---- */
+const PAGES = {
+  admin:{
+    Students:() => crudPage({noun:"student", url:"/api/admin/students", cols:[["name","Name"],["class","Class"],["parent","Parent"]],
+      fields:[{n:"name",l:"Full name",req:1},{n:"class",l:"Class (for example 10G)",req:1},{n:"parent_id",l:"Parent account",t:"select",none:"No parent linked",src:"/api/admin/users?role=parent",map:u => [u.id, `${u.name} (${u.email})`]}]}),
+    Teachers:() => usersPage("teacher", "teacher"),
+    Parents:() => usersPage("parent", "parent"),
+    Attendance:attendancePage,
+    Courses:() => crudPage({noun:"lesson", url:"/api/admin/lessons", label:r => `${r.subject} (${r.code})`,
+      cols:[["weekday","Day",r => DAYS[r.weekday]],["time","Time",r => `${r.start_time} to ${r.end_time}`],["code","Class"],["subject","Subject"],["teacher","Teacher"],["room","Room"]],
+      fields:[{n:"teacher_id",l:"Teacher",t:"select",req:1,src:"/api/admin/users?role=teacher",map:u => [u.id, u.name]},
+        {n:"weekday",l:"Day",t:"select",req:1,opts:DAYS.map((d,i) => [i,d])},{n:"code",l:"Class code (use SM or PT for meetings)",req:1},{n:"subject",l:"Subject or event",req:1},{n:"room",l:"Room"},
+        {n:"start_time",l:"Starts",t:"time",req:1},{n:"end_time",l:"Ends",t:"time",req:1},{n:"tag",l:"Tag",t:"select",none:"None",opts:[["Assignment","Assignment"],["Homework","Homework"]]},
+        {n:"kind",l:"Type",t:"select",req:1,opts:[["class","Class lesson"],["event","Meeting or event"]]}]}),
+    Exam:() => crudPage({noun:"result", url:"/api/admin/results", label:r => `${r.student}: ${r.subject}`, cols:[["student","Student"],["class","Class"],["subject","Subject"],["score","Score",r => r.score + "%"]],
+      fields:[{n:"student_id",l:"Student",t:"select",req:1,...studentOpt},{n:"subject",l:"Subject",req:1},{n:"score",l:"Score (0 to 100)",t:"number",min:0,max:100,req:1}]}),
+    Payment:() => crudPage({noun:"payment", url:"/api/admin/payments", label:r => `${money(r.amount)} on ${r.day}`,
+      cols:[["day","Date",r => fmtDate(r.day)],["kind","Type",r => r.kind === "fee" ? "Fee received" : "Expense"],["student","Student"],["amount","Amount",r => money(r.amount)]],
+      fields:[{n:"kind",l:"Type",t:"select",req:1,opts:[["fee","Fee received"],["expense","Expense"]]},{n:"student_id",l:"Student (for fees)",t:"select",none:"Not linked to a student",...studentOpt},
+        {n:"amount",l:"Amount",t:"number",step:"0.01",min:0,req:1},{n:"day",l:"Date",t:"date",req:1,def:iso(new Date())}]}),
+    Notices:() => crudPage({noun:"notice", url:"/api/admin/notices", label:r => r.title, cols:[["day","Date",r => fmtDate(r.day)],["title","Title"],["detail","Details"]],
+      fields:[{n:"title",l:"Title",req:1},{n:"detail",l:"Details",t:"textarea"},{n:"day",l:"Date",t:"date",req:1,def:iso(new Date())}]}),
+    Messages:messagesPage
+  },
+  teacher:{
+    Timetable:async () => { const mine = navSeq, d = await api("/api/teacher/timetable"); if (stale(mine)) return; $("pageView").innerHTML = `<div class="card">${weekGrid(d.lessons, l => `${esc(l.code)}, ${esc(l.room)}`)}</div>`; },
+    "My classes":async () => { const mine = navSeq, d = await api("/api/teacher/classes"); if (stale(mine)) return;
+      $("pageView").innerHTML = d.rows.length ? `<div class="cards">${d.rows.map(c => `<div class="card"><span class="code" style="--c:${colour(c.code)}">${esc(c.code)}</span><span class="big-num">${c.students}</span><small>students</small><small>${c.lessons} lessons a week</small><small>${esc(c.subjects.join(", "))}</small></div>`).join("")}</div>` : `<div class="card"><div class="empty">You have no classes yet.</div></div>`; },
+    "My students":() => crudPage({ro:1, url:"/api/teacher/students", cols:[["name","Name"],["class","Class"],["parent","Parent"],["attendance","Attendance",r => r.attendance === null ? "-" : r.attendance + "%"],["average","Average",r => r.average === null ? "-" : r.average + "%"]]}),
+    Attendance:attendancePage,
+    Incidents:() => crudPage({noun:"incident", url:"/api/teacher/incidents", label:r => `${r.kind} on ${r.day}`, cols:[["day","Date",r => fmtDate(r.day)],["kind","Type",r => r.kind === "absence" ? "Absence" : "Incident"],["note","Note"]],
+      fields:[{n:"kind",l:"Type",t:"select",req:1,opts:[["absence","Absence"],["incident","Incident"]]},{n:"day",l:"Date",t:"date",req:1,def:iso(new Date())},{n:"note",l:"Note",t:"textarea"}]}),
+    Homework:() => taskPage("homework", "homework"),
+    Assignments:() => taskPage("assignment", "assignment"),
+    "Term marking":() => crudPage({noun:"mark", url:"/api/teacher/marks", label:r => `${r.student}: ${r.subject}`, cols:[["student","Student"],["class","Class"],["subject","Subject"],["score","Score",r => r.score + "%"]],
+      fields:[{n:"student_id",l:"Student",t:"select",req:1,src:"/api/teacher/students",map:s => [s.id, `${s.name} (${s.class})`]},{n:"subject",l:"Subject",req:1},{n:"score",l:"Score (0 to 100)",t:"number",min:0,max:100,req:1}]}),
+    Messages:messagesPage
+  },
+  parent:{
+    "My children":() => childPage(async k => `<div class="cards">${[["Attendance", k.attendance === null ? "-" : k.attendance + "%"],["Average score", k.average === null ? "-" : k.average + "%"],["Class rank", k.rank ? ord(k.rank) + " of the class" : "-"],["Homework due", k.homework.filter(h => h.upcoming).length]].map(([l,v]) => `<div class="card"><small>${l}</small><span class="big-num">${esc(v)}</span></div>`).join("")}</div>`),
+    Attendance:() => childPage(async k => att(await api("/api/parent/attendance?child=" + k.id))),
+    Results:() => childPage(async k => `<table class="dt"><thead><tr><th>Subject</th><th>Score</th><th>Grade</th></tr></thead><tbody>${k.results.map(r => `<tr><td>${esc(r.subject)}</td><td>${r.score}%</td><td>${esc(r.grade)}</td></tr>`).join("") || `<tr><td class="empty" colspan="3">No results yet.</td></tr>`}</tbody></table>`),
+    Homework:() => childPage(async k => k.homework.map(h => `<div class="arow"><span><b>${esc(h.title)}</b><br><small>${esc(h.subject)}</small></span><span class="chip ${h.upcoming ? "ok" : "bad"}">${h.upcoming ? "Due " + when(h.due) : "Past due"}</span></div>`).join("") || `<div class="empty">No homework right now.</div>`),
+    Timetable:() => childPage(async k => weekGrid((await api("/api/parent/timetable?child=" + k.id)).lessons, l => `${esc(l.teacher)}, ${esc(l.room)}`)),
+    Messages:messagesPage
+  },
+  all:{Settings:settingsPage}
+};
+
+/* ---- ADMIN dashboard ---- */
+const months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+let adminYear = new Date().getFullYear();
+const yr = $("aYear");
+yr.innerHTML = [0,1,2].map(i => `<option>${adminYear-i}</option>`).join("");
+yr.addEventListener("change", () => { adminYear = +yr.value; loadAdmin().catch(onApiError); });
+function drawCal(notices){
+  const n = new Date(), first = new Date(n.getFullYear(), n.getMonth(), 1).getDay(), days = new Date(n.getFullYear(), n.getMonth()+1, 0).getDate();
+  const ym = iso(n).slice(0,7), ev = new Set(notices.filter(x => x.day.startsWith(ym)).map(x => +x.day.slice(8)));
+  $("calTitle").textContent = n.toLocaleDateString("en-GB",{month:"long",year:"numeric"});
+  let h = "SMTWTFS".split("").map(d => `<div class="h">${d}</div>`).join("") + "<div></div>".repeat(first);
+  for (let d = 1; d <= days; d++) h += `<div><span class="${d===n.getDate()?"b":ev.has(d)?"a":""}">${d}</span></div>`;
+  $("cal").innerHTML = h;
+}
+async function loadAdmin(){
+  const d = await api("/api/admin/summary?year=" + adminYear);
+  $("aStudents").textContent = d.students.toLocaleString(); $("aTeachers").textContent = d.teachers.toLocaleString(); $("aParents").textContent = d.parents.toLocaleString();
+  const fees = d.monthly.earnings.reduce((a,b) => a+b, 0);
+  $("aEarnings").textContent = "$" + (fees >= 1000 ? (fees/1000).toFixed(1) + "k" : fees);
+  const max = Math.max(...d.monthly.earnings, ...d.monthly.expenses, 1), top = Math.ceil(max/10000)*10000;
+  $("yAxis").innerHTML = [4,3,2,1,0].map(i => `<span>${top/4*i/1000}K</span>`).join("");
+  $("plot").innerHTML = months.map((m,i) => `<div class="month"><b style="height:${d.monthly.earnings[i]/top*100}%"></b><b style="height:${d.monthly.expenses[i]/top*100}%"></b><span>${m}</span></div>`).join("");
+  $("aAttS").textContent = d.attendance.students + "%"; $("aAttT").textContent = d.attendance.teachers + "%";
+  $("ringS").setAttribute("stroke-dasharray", `${326.7*d.attendance.students/100} 327`); $("ringT").setAttribute("stroke-dasharray", `${238.8*d.attendance.teachers/100} 239`);
+  $("aTop").innerHTML = d.top.map(s => `<tr><td><span class="pic"></span></td><td class="n">${esc(s.name)}</td><td>ID : ${s.id}</td><td>${esc(s.class)}</td><td><span class="rank">${s.avg}%</span></td></tr>`).join("");
+  $("aEvents").innerHTML = d.notices.slice(0,2).map(n => `<div class="ev">${parse(n.day).toLocaleDateString("en-GB",{day:"2-digit",month:"short",year:"numeric"})}<b>${esc(n.title)}</b></div>`).join("");
+  drawCal(d.notices);
+}
+
+/* ---- TEACHER dashboard ---- */
+const DN = ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+let WEEK = [[],[],[],[],[]], TASKS = {a:[], h:[]};
+const monday = d => { const x = new Date(d); x.setDate(x.getDate() - (x.getDay()+6)%7); x.setHours(0,0,0,0); return x; };
+let wkStart = monday(new Date()), selDay = (new Date().getDay()+6)%7; if (selDay > 4) selDay = 0;
+function drawTT(){
+  $("monthLbl").textContent = wkStart.toLocaleDateString("en-GB",{month:"long",year:"numeric"});
+  $("dayBar").innerHTML = DN.map((n,i) => { const d = new Date(wkStart); d.setDate(d.getDate()+i);
+    return `<button class="day${i===selDay?" on":""}" data-i="${i}" aria-pressed="${i===selDay}">${n}<b>${String(d.getDate()).padStart(2,"0")}</b></button>`; }).join("");
+  const rows = WEEK[selDay] || [];
+  $("lessons").innerHTML = rows.length ? rows.map(r => `
+    <div class="lesson"><span class="code" style="--c:${colour(r.code)}">${esc(r.code)}</span>
+      <div><strong>${esc(r.subject)}</strong><small>📍 ${esc(r.room)}</small></div>
+      <div class="when">${esc(r.time)}${r.tag ? `<br><span class="tag${r.tag==="Homework"?" hw":""}">${esc(r.tag)}</span>` : ""}</div></div>`).join("") : `<div class="empty">No lessons on this day.</div>`;
+}
+$("dayBar").addEventListener("click", e => { const b = e.target.closest(".day"); if (b){ selDay = +b.dataset.i; drawTT(); } });
+$("prevWk").addEventListener("click", () => { wkStart.setDate(wkStart.getDate()-7); drawTT(); });
+$("nextWk").addEventListener("click", () => { wkStart.setDate(wkStart.getDate()+7); drawTT(); });
+let taskTab = "a";
+function drawTasks(k){
+  taskTab = k;
+  $("tasks").innerHTML = TASKS[k].map(t => `
+    <div class="task"><span class="code" style="--c:${colour(t.code)}">${esc(t.code)}</span>
+      <div><strong>${esc(t.title)} ${t.done ? `<span class="tag ok">Done</span>` : ""}</strong><small>${when(t.due)}</small></div><span class="chev">›</span></div>`).join("") || `<div class="empty">Nothing here yet.</div>`;
+  document.querySelectorAll("#taskTabs button").forEach(b => b.classList.toggle("on", b.dataset.t === k));
+}
+$("taskTabs").addEventListener("click", e => { const b = e.target.closest("button"); if (b) drawTasks(b.dataset.t); });
+const change = c => c === null ? "no data last week" : `${c > 0 ? "+" : ""}${c}% last week`;
+async function loadTeacher(){
+  const [tt, ind, tk] = await Promise.all([api("/api/teacher/timetable"), api("/api/teacher/indicators"), api("/api/teacher/tasks")]);
+  WEEK = [0,1,2,3,4].map(d => tt.lessons.filter(l => l.weekday === d));
+  $("kAbs").textContent = ind.absences.count;  $("kAbsC").textContent = change(ind.absences.change);
+  $("kInc").textContent = ind.incidents.count; $("kIncC").textContent = change(ind.incidents.change);
+  const live = tk.rows.filter(t => t.due >= iso(new Date(Date.now() - 864e5)));
+  TASKS = {a:live.filter(t => t.kind === "assignment"), h:live.filter(t => t.kind === "homework")};
+  $("nA").textContent = TASKS.a.length; $("nH").textContent = TASKS.h.length;
+  drawTT(); drawTasks(taskTab);
+}
+
+/* ---- PARENT dashboard ---- */
+let KIDS = [];
+function drawKid(){
+  const k = KIDS[$("child").value];
+  if (!k){ $("pStats").innerHTML = ""; $("pRes").innerHTML = ""; $("pHw").innerHTML = `<div class="empty">No children are linked to your account yet. Ask the school office.</div>`; return; }
+  const due = k.homework.filter(h => h.upcoming);
+  const stat = (bg, ic, l, v) => `<div class="stat"><div class="ico" style="background:${bg}">${ic}</div><div><small>${l}</small><b>${v}</b></div></div>`;
+  $("pStats").innerHTML = stat("#e8f0fe","👤","Attendance", k.attendance === null ? "-" : k.attendance + "%") + stat("#e9f7ef","📝","Average score", k.average === null ? "-" : k.average + "%") +
+    stat("#fff3dc","📖","Homework due", due.length) + stat("#fdeaf1","🏅","Class rank", k.rank ? ord(k.rank) : "-");
+  $("pRes").innerHTML = k.results.map(r => `<tr><td class="n">${esc(r.subject)}</td><td>${r.score}%</td><td>${esc(r.grade)}</td></tr>`).join("");
+  $("pHw").innerHTML = due.map(h => `<div class="item"><strong>${esc(h.title)}</strong><small>${esc(h.subject)}, due ${when(h.due)}</small></div>`).join("") || `<div class="empty">No homework due.</div>`;
+}
+$("child").addEventListener("change", drawKid);
+async function loadParent(){
+  const d = await api("/api/parent/children"); KIDS = d.children;
+  $("child").innerHTML = KIDS.map((k,i) => `<option value="${i}">${esc(k.name)}, ${esc(k.class)}</option>`).join("");
+  $("pNotices").innerHTML = d.notices.map(n => `<div class="item"><strong>${esc(n.title)}</strong><small>${when(n.day)}${n.detail ? ", " + esc(n.detail) : ""}</small></div>`).join("") || `<div class="empty">No upcoming notices.</div>`;
+  drawKid();
+}
+
+/* ---- Start: finish a password reset, or resume the session if the cookie is still valid ---- */
+if (resetToken) loginMode("reset");
+else api("/api/me").then(u => { ME = u; showDashboard(); }).catch(() => {});
+</script>
+</body>
+</html>
