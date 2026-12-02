@@ -1,0 +1,8 @@
+{
+  "name": "smi-reverian-school",
+  "version": "1.0.0",
+  "private": true,
+  "description": "School portal backend: admin, teacher and parent dashboards",
+  "engines": { "node": ">=22.13" },
+  "scripts": { "start": "node server.js" }
+}
