@@ -64,6 +64,14 @@ CREATE TABLE IF NOT EXISTS messages(
   from_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
   to_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
   body TEXT NOT NULL, created INTEGER NOT NULL, read INTEGER NOT NULL DEFAULT 0);
+CREATE TABLE IF NOT EXISTS class_teachers(       -- one class teacher per class, one class per teacher
+  class TEXT PRIMARY KEY,
+  teacher_id INTEGER NOT NULL UNIQUE REFERENCES users(id) ON DELETE CASCADE);
+CREATE TABLE IF NOT EXISTS report_comments(
+  student_id INTEGER NOT NULL REFERENCES students(id) ON DELETE CASCADE,
+  term INTEGER NOT NULL, year INTEGER NOT NULL,
+  teacher_comment TEXT, head_comment TEXT,
+  PRIMARY KEY(student_id, term, year));
 CREATE INDEX IF NOT EXISTS i_msg ON messages(from_id, to_id);
 CREATE INDEX IF NOT EXISTS i_att ON attendance(kind, person_id);
 CREATE INDEX IF NOT EXISTS i_pay ON payments(kind, day);
@@ -76,6 +84,10 @@ const addColumn = (table, col, def) => {
 addColumn('lessons', 'kind', "TEXT NOT NULL DEFAULT 'class'");
 addColumn('tasks', 'subject', "TEXT NOT NULL DEFAULT ''");
 addColumn('incidents', 'note', 'TEXT');
+addColumn('users', 'photo', 'TEXT');                                   // profile photo: base64 JPEG
+addColumn('results', 'term', 'INTEGER NOT NULL DEFAULT 1');
+addColumn('results', 'year', `INTEGER NOT NULL DEFAULT ${new Date().getFullYear()}`);
+db.exec('CREATE INDEX IF NOT EXISTS i_res ON results(student_id, year, term)');
 
 // scrypt password hashing: "salt:hash" in hex
 const hash = pw => {
